@@ -34,9 +34,8 @@ COPY --from=builder /app/public ./public
 # Copy prisma and data for migrations/seeding
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/data ./data
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
-
+# Copy the full node_modules to ensure setup.sh has access to tsx, prisma, and other dependencies
+COPY --from=builder /app/node_modules ./node_modules
 COPY scripts /app/scripts
 RUN chmod +x /app/scripts/setup.sh
 
